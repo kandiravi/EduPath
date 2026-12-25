@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EduPath | Your Learning Journey</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Get personalised course recommendations, career guidance and expert support, all in one place.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f7fd">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%235b3df5'/%3E%3Cpath d='M9 12c4-1.500 8-1 11 1.500C23 11 27 10.500 31 12v16c-4-1.500-8-1-11 1.500C17 27 13 26.500 9 28z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" type="image/webp" href="assets/img/edu-bg-top.webp" media="(min-width: 701px)">
+<link rel="preload" as="image" type="image/webp" href="assets/img/edu-bg-top-mobile.webp" media="(max-width: 700px)">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/controls.css">
+</head>
+<body>
+  <!-- SVG icon sprite: reuse with <svg><use href="#icon-name"/></svg> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="g-violet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#4f46e5"/></linearGradient>
+      <linearGradient id="g-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+      <linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcd34d"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+      <linearGradient id="g-teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>
+    </defs>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-chevron-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z" fill="currentColor"/></symbol>
+    <symbol id="icon-bookmark" viewBox="0 0 24 24"><path d="M6.5 3.5h11v17L12 16.5l-5.5 4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="m7 12.3 3.2 3.2L17 8.8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <!-- Logo: open book -->
+    <symbol id="icon-logo" viewBox="0 0 40 40"><path d="M3 8c5-2 10-1.6 15 1.5v26C13 32.4 8 32 3 34z" fill="url(#g-violet)"/><path d="M22 9.5c5-3.1 10-3.5 15-1.5v26c-5-2-10-1.6-15 1.5z" fill="url(#g-blue)"/><path d="M25 14c3-1.6 6-2 9-1.2M25 19c3-1.6 6-2 9-1.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".85"/></symbol>
+    <!-- Hero floating cards -->
+    <symbol id="icon-compass" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="url(#g-violet)"/><circle cx="20" cy="20" r="12.5" fill="#eef2ff"/><path d="m27 13-9 5-5 9 9-5z" fill="#ef4444"/><path d="m13 27 5-9 4 4z" fill="#4f46e5"/><circle cx="20" cy="20" r="1.8" fill="#fff"/></symbol>
+    <symbol id="icon-bars" viewBox="0 0 40 40"><rect x="5" y="22" width="7" height="12" rx="2" fill="#a78bfa"/><rect x="16" y="15" width="7" height="19" rx="2" fill="url(#g-blue)"/><rect x="27" y="6" width="7" height="28" rx="2" fill="url(#g-blue)"/></symbol>
+    <symbol id="icon-trophy" viewBox="0 0 40 40"><path d="M11 5h18v9a9 9 0 0 1-18 0z" fill="url(#g-gold)"/><path d="M11 8H5v3a7 7 0 0 0 7 7M29 8h6v3a7 7 0 0 1-7 7" fill="none" stroke="#f59e0b" stroke-width="2.4"/><rect x="18" y="22" width="4" height="7" fill="#f59e0b"/><rect x="12" y="29" width="16" height="6" rx="1.5" fill="#d97706"/></symbol>
+    <!-- Feature strip -->
+    <symbol id="icon-users" viewBox="0 0 40 40"><circle cx="13" cy="12" r="5" fill="#a78bfa"/><circle cx="27" cy="12" r="5" fill="#a78bfa"/><circle cx="20" cy="15" r="6" fill="url(#g-violet)"/><path d="M4 32a9 9 0 0 1 14-7.5M36 32a9 9 0 0 0-14-7.5" fill="#a78bfa"/><path d="M9 35a11 11 0 0 1 22 0z" fill="url(#g-violet)"/></symbol>
+    <symbol id="icon-clock-progress" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="url(#g-teal)"/><circle cx="20" cy="20" r="11" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="52 70" stroke-linecap="round" transform="rotate(-90 20 20)"/><path d="M20 13v7l5 3" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="icon-award" viewBox="0 0 40 40"><path d="m13 24-4 13 6-3 4 5 3-11zM27 24l4 13-6-3-4 5-3-11z" fill="#ef4444"/><circle cx="20" cy="16" r="12" fill="url(#g-gold)"/><circle cx="20" cy="16" r="7" fill="#fff7d6"/><circle cx="20" cy="16" r="4" fill="#f59e0b"/></symbol>
+    <symbol id="icon-institution" viewBox="0 0 40 40"><path d="M20 3 4 11v3h32v-3z" fill="url(#g-blue)"/><rect x="7" y="16" width="4" height="14" rx="1" fill="#3b82f6"/><rect x="14.5" y="16" width="4" height="14" rx="1" fill="#3b82f6"/><rect x="21.5" y="16" width="4" height="14" rx="1" fill="#3b82f6"/><rect x="29" y="16" width="4" height="14" rx="1" fill="#3b82f6"/><rect x="4" y="32" width="32" height="4" rx="1" fill="#1d4ed8"/></symbol>
+    <!-- Journey cards -->
+    <symbol id="icon-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-bulb" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" fill="url(#g-gold)"/><rect x="8.5" y="18" width="7" height="2" rx="1" fill="#94a3b8"/><rect x="9.5" y="21" width="5" height="2" rx="1" fill="#94a3b8"/></symbol>
+    <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21a8 8 0 0 1 16 0z" fill="currentColor"/></symbol>
+    <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <!-- Social -->
+    <symbol id="icon-youtube" viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3z" fill="currentColor"/></symbol>
+    <symbol id="icon-linkedin" viewBox="0 0 24 24"><path d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2zM8 19H5V9.5h3zM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5zM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5S12.8 13 12.8 14.3V19h-3V9.5h2.8v1.3a3.1 3.1 0 0 1 2.8-1.5c3 0 3.6 2 3.6 4.6z" fill="currentColor"/></symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24"><path d="M17.8 2.5h3.3l-7.2 8.2 8.5 10.8h-6.6l-5.2-6.7-5.9 6.7H1.4l7.7-8.8L1 2.5h6.8l4.7 6.1zm-1.2 17h1.8L7.5 4.3H5.6z" fill="currentColor"/></symbol>
+    <symbol id="icon-telegram" viewBox="0 0 24 24"><path d="M22 3.2 1.9 11c-1.4.5-1.3 1.3-.2 1.6l5.1 1.6 2 6.1c.2.7.4.9.9.9s.7-.2 1-.5l2.5-2.4 5.2 3.8c1 .5 1.6.3 1.9-.9L23.7 4.7c.4-1.5-.5-2.1-1.7-1.5zM8.6 14l9.9-6.3c.5-.3.9-.1.5.2l-8.2 7.4-.3 3.5z" fill="currentColor"/></symbol>
+  </svg>
+<a class="skip-link" href="#main" id="skipLink">Skip to content</a>
+
+<!-- ================= HEADER: one header for every page ================= -->
+<header id="topnav">
+  <div class="wrap">
+    <div class="brand">
+      <a class="logo" href="#home" data-go="home" id="navHome" aria-label="EduPath home"><svg class="logo__mark" aria-hidden="true"><use href="#icon-logo"/></svg><span class="logo__text">EduPath</span></a>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Primary">
+      <button class="tab active" data-view="home">Home</button>
+      <button class="tab" data-view="start">Get started</button>
+      <button class="tab" data-view="app">App concept</button>
+      <button class="tab" data-view="explorer">Pathway Explorer</button>
+      <button class="tab" data-view="reactor">Pathway Reactor</button>
+    </nav>
+    <div class="nav-right">
+      <button type="button" class="icon-btn" id="searchBtn" aria-label="Search EduPath" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg></button>
+      <button type="button" class="nav-auth nav-sa" id="saBtn" hidden aria-label="Super Admin console"><span class="lbl">Super Admin</span></button>
+      <button type="button" class="nav-auth" id="authBtn" aria-label="Sign in or register"><svg class="icon icon--sm" aria-hidden="true"><use href="#icon-user"/></svg><span class="lbl" id="authLbl">Sign in</span></button>
+      <button type="button" class="btn btn--primary btn--sm nav-start" data-go="start">Get started</button>
+      <button type="button" class="icon-btn" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="moreMenu"><svg class="icon" aria-hidden="true"><use href="#icon-menu"/></svg><span id="menuLbl" class="sr-only">Home</span></button>
+    </div>
+  </div>
+</header>
+<!-- Second row: where you are, the sections of this page, and the tools that apply everywhere -->
+<div id="rmSub" class="rm-sub" aria-label="Sections of this page"><div class="wrap">
+  <button type="button" class="nav-back" id="navBack" title="Back to the previous page" aria-label="Back to the previous page" hidden><svg class="icon icon--sm" aria-hidden="true"><use href="#icon-chevron-left"/></svg><span class="lbl">Back</span></button>
+  <div class="rm-sub-l"></div>
+  <div class="rm-tools">
+    <label class="rm-try"><span>Try a role</span> <select id="rmTry" aria-label="Sign in as a demo user of another role"></select></label>
+    <button class="tab" id="moreTab" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="moreMenu">More ▾<em class="nx-dot" data-nxbadge hidden></em></button>
+    <button type="button" class="nav-short" id="shortBtn" aria-label="Open shortlist"><span aria-hidden="true">★</span> <span class="lbl">Shortlist</span> <span class="cnt" id="shortCnt">0</span></button>
+    <select id="langSel" aria-label="Language">
+      <option value="en">English</option><option value="hi">हिंदी</option><option value="te">తెలుగు</option>
+      <option value="es">Español</option><option value="fr">Français</option><option value="ar">العربية</option>
+    </select>
+  </div>
+</div></div>
+<div id="moreMenu" role="menu" aria-label="Pages" hidden>
+  <button type="button" role="menuitem" class="m-primary" data-view="home"><b>Home</b><span>Start here</span></button>
+  <button type="button" role="menuitem" class="m-primary" data-view="start"><b>Get started</b><span>Six questions, a ranked route</span></button>
+  <button type="button" role="menuitem" class="m-primary" data-view="app"><b>App concept</b><span>The phone-sized preview</span></button>
+  <button type="button" role="menuitem" class="m-primary" data-view="explorer"><b>Pathway Explorer</b><span>The four routes side by side</span></button>
+  <button type="button" role="menuitem" class="m-primary" data-view="reactor"><b>Pathway Reactor</b><span>The full chain-reaction map</span></button>
+  <button type="button" role="menuitem" data-view="courses"><b>Courses</b><span>Degree and postgraduate courses by field</span></button>
+  <button type="button" role="menuitem" data-view="resources"><b>Resources</b><span>Planning tools, lists and help in one place</span></button>
+  <button type="button" role="menuitem" data-view="faq"><b>FAQs</b><span>Short answers to common questions</span></button>
+  <div class="m-sep m-primary" role="separator"></div>
+  <button type="button" role="menuitem" data-view="careers"><b>Careers</b><span>Browse by field, route and interest, including new and hybrid careers</span></button>
+  <button type="button" role="menuitem" data-view="applications"><b>My applications</b><span>Your applications and where each one stands</span></button>
+  <button type="button" role="menuitem" data-view="institution"><b>Institution detail</b><span>Dhruva College of Management, from real data</span></button>
+  <button type="button" role="menuitem" data-view="directory"><b>Institution directory</b><span>Details read from official websites, with sources</span></button>
+  <button type="button" role="menuitem" data-view="compare"><b>Compare institutions</b><span>Two to four side by side, with the date each fact was last checked</span></button>
+  <button type="button" role="menuitem" data-view="counsellor"><b>Counsellor console</b><span>For counsellors: the requests assigned to you</span></button>
+  <button type="button" role="menuitem" data-view="help"><b>Help and settings</b><span>Report a problem, counselling, feedback</span></button>
+  <button type="button" role="menuitem" data-view="suggest"><b>Suggest details</b><span>Add a missing institution, website or contact</span></button>
+  <button type="button" role="menuitem" data-view="digest"><b>Parent digest</b><span>A printable summary for the family</span></button>
+  <button type="button" role="menuitem" data-view="deadlines"><b>Deadlines</b><span>Exam windows, reminders, calendar file</span></button>
+  <button type="button" role="menuitem" data-view="business"><b>Business plan</b><span>The deck as a page, with its status</span></button>
+  <button type="button" role="menuitem" data-view="docs"><b>Documents</b><span>BRD, spec and design brief, read in place</span></button>
+  <button type="button" role="menuitem" data-view="access"><b>Groups and access</b><span>A demo of user groups and what each may do to careers</span></button>
+  <button type="button" role="menuitem" data-view="languages"><b>Language coverage</b><span>Which languages are translated and what is still missing</span></button>
+  <button type="button" role="menuitem" data-view="approval" id="menuApproval" hidden><b>Data approval</b><span>Who may submit, review and approve institution data</span></button>
+  <button type="button" role="menuitem" data-view="apply"><b>Apply to an institution</b><span>Search, apply, pay the fee, get a confirmation</span></button>
+  <button type="button" role="menuitem" data-view="notices"><b>Notices</b><span>Emails about your applications</span><em class="nx-dot" data-nxbadge hidden></em></button>
+  <button type="button" role="menuitem" data-view="demologins"><b>Demo logins</b><span>A sample user ID and password for every kind of stakeholder</span></button>
+  <button type="button" role="menuitem" data-view="instportal"><b>Institution portal</b><span>For institutions: applications received, profile, team</span></button>
+  <button type="button" role="menuitem" data-view="clearing"><b>Education Clearing House</b><span>APIs, feeds and documentation</span></button>
+  <button type="button" role="menuitem" data-view="appdesk"><b>Applications desk</b><span>Where applications are received, tracked and refunded</span></button>
+  <button type="button" role="menuitem" data-view="superadmin"><b>Super Admin</b><span>Staff sign-in, full control of the records, every change logged</span></button>
+</div>
+<div class="lang-note" id="langNote"><div class="wrap"><span data-keep>Language: outside the Pathway Reactor, only Hindi is available, and only for navigation, Home, Get started and the shortlist. Other pages are in English. The Reactor follows the language you chose.</span><button type="button" data-go="reactor">Open the Reactor →</button></div></div>
+
+<!-- ================= HOME: the approved landing page, wired to the app ================= -->
+<main class="view on" id="view-home">
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <div class="hero__content">
+        <span class="pill pill--light"><svg class="icon icon--sm text-gold" aria-hidden="true"><use href="#icon-star"/></svg> <span>Your Learning. Our Guidance.</span></span>
+        <h1 class="hero__title"><span>Turn Your Education Goals into a</span> <span class="text-gradient">Bright Future</span></h1>
+        <p class="hero__lead">Get personalised course recommendations, career guidance and expert support, all in one place.</p>
+        <div class="hero__ctas">
+          <button type="button" class="btn btn--primary btn--lg" data-go="start"><span>Start your journey</span> <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg></button>
+          <button type="button" class="btn btn--ghost btn--lg" data-go="app"><span class="play-dot"><svg class="icon icon--sm" aria-hidden="true"><use href="#icon-play"/></svg></span> <span>Try the demo</span></button>
+        </div>
+        <div class="trust">
+          <ul class="avatar-stack" aria-hidden="true">
+            <li><img src="assets/img/avatar-1.jpg" alt="" width="52" height="60"></li><li><img src="assets/img/avatar-2.jpg" alt="" width="52" height="60"></li><li><img src="assets/img/avatar-3.jpg" alt="" width="52" height="60"></li><li><img src="assets/img/avatar-4.jpg" alt="" width="54" height="60"></li>
+          </ul>
+          <div>
+            <p class="trust__title">Trusted by 2M+ learners worldwide</p>
+            <p class="trust__rating"><span class="stars" role="img" aria-label="Rated 4.8 out of 5"><svg class="icon"><use href="#icon-star"/></svg><svg class="icon"><use href="#icon-star"/></svg><svg class="icon"><use href="#icon-star"/></svg><svg class="icon"><use href="#icon-star"/></svg><svg class="icon"><use href="#icon-star"/></svg></span> <strong>4.8/5</strong> <small>(500K+ reviews)</small> <span class="sample-tag">Sample figures</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="hero__visual">
+        <div class="hero__blob" aria-hidden="true"></div>
+        <img class="hero__image" src="assets/img/hero-student.png" alt="Smiling student holding books and a backpack" width="644" height="612">
+        <ul class="float-cards">
+          <li><button type="button" class="float-card" data-go="courses"><svg class="float-card__icon" aria-hidden="true"><use href="#icon-compass"/></svg><span>Find the right course</span></button></li>
+          <li><button type="button" class="float-card" data-go="careers"><svg class="float-card__icon" aria-hidden="true"><use href="#icon-bars"/></svg><span>Plan your career</span></button></li>
+          <li><button type="button" class="float-card" data-go="directory"><svg class="float-card__icon" aria-hidden="true"><use href="#icon-trophy"/></svg><span>Choose where to study</span></button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap">
+      <ul class="features card">
+        <li><button type="button" class="feature" data-go="explorer"><svg class="feature__icon" aria-hidden="true"><use href="#icon-users"/></svg><span>Personalised learning paths</span></button></li>
+        <li><button type="button" class="feature" data-go="app"><svg class="feature__icon" aria-hidden="true"><use href="#icon-clock-progress"/></svg><span>Track your progress in real time</span></button></li>
+        <li><button type="button" class="feature" data-go="help"><svg class="feature__icon" aria-hidden="true"><use href="#icon-award"/></svg><span>Get expert career guidance</span></button></li>
+        <li><button type="button" class="feature" data-go="directory"><svg class="feature__icon" aria-hidden="true"><use href="#icon-institution"/></svg><span>Explore top institutions</span></button></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Path finder: the main tool of the page -->
+  <section class="section pathfinder" id="pathfinder">
+    <div class="wrap pathfinder__inner">
+      <div class="pathfinder__content">
+        <span class="pill"><span class="dot" aria-hidden="true"></span> <span>Made for the class of 2030</span></span>
+        <h2 class="section-title section-title--lg"><span>Turn</span> <span class="text-muted-quote">“idk what to do after 12th”</span> <span>into an actual</span> <span class="text-gradient">plan.</span></h2>
+        <p class="section-sub">EduPath maps every route from your grade right now to the career you want — exams, full costs, the odds at each step, and where it all leads.</p>
+        <div class="route-form card" role="group" aria-label="Map my path">
+          <div class="route-form__fields">
+            <div class="field"><label class="field__label" for="hEdu">Where you are now</label><select id="hEdu" class="select"></select></div>
+            <div class="field"><label class="field__label" for="hGoal">Where you want to reach</label><select id="hGoal" class="select"></select></div>
+            <button type="button" class="btn-primary" id="hGo">Map my path →</button>
+          </div>
+          <details class="more"><summary>Narrow it down (optional) ▾</summary>
+            <div class="route-form__fields route-form__fields--sub">
+              <div class="field"><label class="field__label" for="hCountry">Country</label><select id="hCountry" class="select"><option value="">Any country</option><option value="India">India</option><option value="USA">USA</option><option value="UK">UK</option><option value="Canada">Canada</option><option value="Germany">Germany</option></select></div>
+              <div class="field"><label class="field__label" for="hSponsor">Sponsorship / scholarship type</label><select id="hSponsor" class="select"><option value="">All types</option><option value="merit">Merit-based</option><option value="sports">Sports quota</option><option value="caste-based">Caste-based / reservation</option><option value="need-based">Need-based / financial aid</option></select></div>
+            </div>
+          </details>
+        </div>
+        <div class="form-note" id="hNote" role="status"></div>
+        <div class="pathfinder__links">
+          <button type="button" class="link-card" data-go="start">💬 Prefer to chat? Answer six questions →</button>
+          <button type="button" class="link-card" data-go="careers">Not sure, or looking for something newer? Browse careers by category →</button>
+        </div>
+        <div class="stat-strip">
+          <div><b id="stTracks">4 tracks</b><span>to one goal</span></div>
+          <div><b id="stCountries">4 countries</b><span>on the global route</span></div>
+          <div><b id="stLangs">6 languages</b><span>incl. Arabic (RTL)</span></div>
+          <div><b id="stCats">7 seat categories</b><span>incl. female supernumerary</span></div>
+        </div>
+      </div>
+      <div class="phone-stage">
+        <div class="tag-float tag-float--top">🎯 <span><span id="bdgNum">1 in 9</span> <span>best domestic odds</span></span></div>
+        <div class="tag-float tag-float--bottom">✅ <span id="bdgCheap">Track B is ₹5L cheaper than C</span></div>
+        <div class="phone tilt" role="img" aria-label="App preview: Aditi's route from Class 10 to research scientist"><div class="screen"><div class="screen-body">
+          <div class="greet">Hey Aditi 👋 here's your map</div>
+          <div class="goal-card"><div class="tag">GOAL</div><div class="gt">Astrophysicist 🌌</div></div>
+          <div class="path-map"><div class="path-line"></div>
+            <div class="pnode done"><div class="pin"></div><div class="pc"><div class="t">Class 10</div><div class="s">DONE ✓</div></div></div>
+            <div class="pnode active"><div class="pin"></div><div class="pc"><div class="t">Class 11–12 · PCM</div><div class="s">2 yrs · every track starts here</div></div></div>
+            <div class="pnode"><div class="pin"></div><div class="pc"><div class="t">Entrance exam</div><div class="s">IAT · CUET-UG · JEE · SAT</div></div></div>
+            <div class="pnode"><div class="pin"></div><div class="pc"><div class="t">Degree → PhD</div><div class="s" id="pmYears">11–12 yrs from Class 10</div></div></div>
+            <div class="pnode"><div class="pin"></div><div class="pc"><div class="t">Research scientist</div><div class="s" id="pmPay">₹6–55L fresher pay, by track</div></div></div>
+          </div></div></div></div>
+      </div>
+    </div>
+    <div class="wrap"><ul class="feature-tags">
+      <li class="ftag ftag--lime">Compare any 2 routes</li><li class="ftag ftag--white">Full cost, not just tuition</li><li class="ftag ftag--teal">Reservation-aware seat data</li><li class="ftag ftag--white">Study here or abroad</li><li class="ftag ftag--pink">Parent view built in</li>
+    </ul></div>
+  </section>
+
+  <section class="section courses" id="courses-home">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="pill">Explore courses</span><h2 class="section-title">Find the right course for your goals</h2><p class="section-sub">From school to higher studies: explore courses that fit your aspirations.</p></div>
+        <button type="button" class="link-pill" data-go="courses"><span>Browse all courses</span> <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-arrow-right"/></svg></button>
+      </div>
+      <div class="filter-chips" id="homeChips" role="group" aria-label="Course categories"></div>
+      <div class="course-grid" id="homeCourses"></div>
+    </div>
+  </section>
+
+  <section class="section journey" id="journey">
+    <div class="wrap"><div class="journey__panel">
+      <div class="journey__content">
+        <span class="pill">Your learning journey</span>
+        <h2 class="section-title section-title--lg">Plan. Prepare. Achieve.</h2>
+        <p class="journey__lead">A complete learning ecosystem to help you achieve your academic and career goals.</p>
+        <ul class="checklist">
+          <li><svg class="icon" aria-hidden="true"><use href="#icon-check-circle"/></svg> <span>Personalised guidance</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#icon-check-circle"/></svg> <span>Exam windows and reminders</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#icon-check-circle"/></svg> <span>Expert counselling</span></li>
+        </ul>
+        <button type="button" class="btn btn--primary" data-go="signin"><span>Start free plan</span> <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-arrow-right"/></svg></button>
+      </div>
+      <div class="journey__visual"><img src="assets/img/journey-student.png" alt="Student studying at a desk with a laptop and notebook" width="810" height="460" loading="lazy"></div>
+      <div class="journey__widgets">
+        <button type="button" class="progress-card card" data-go="app">
+          <span class="ring" id="homeRing" style="--value: 0" aria-hidden="true"><span id="homePct">0%</span></span>
+          <span><span class="progress-card__title">Your progress</span><span class="progress-card__status" id="homeSteps" data-keep></span></span>
+        </button>
+        <button type="button" class="mini-card card" data-go="deadlines"><svg class="icon text-primary" aria-hidden="true"><use href="#icon-trend"/></svg> <span>See what opens next</span></button>
+        <button type="button" class="mini-card card" data-go="careers"><svg class="icon" aria-hidden="true"><use href="#icon-bulb"/></svg> <span>Get career insights</span></button>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section explore" id="explore">
+    <div class="wrap">
+      <div class="section-head section-head--center"><span class="pill">Three ways in</span><h2 class="section-title">Pick how you want to explore.</h2><p class="section-sub">Same data underneath — a quick app feel, a clear side-by-side, or the full chain reaction.</p></div>
+      <div class="level-grid">
+        <button type="button" class="level-card card" data-go="app"><span class="level-tag level-tag--lime">LEVEL 1 · FEEL IT</span><h3>The app concept</h3><p>A phone-sized preview: swipe through the four tracks, pick two to compare by what you care about, and tick off steps as you finish them.</p><span class="go">Open the app concept →</span></button>
+        <button type="button" class="level-card card" data-go="explorer"><span class="level-tag level-tag--violet">LEVEL 2 · READ IT</span><h3>Pathway Explorer</h3><p>All four routes from Class 10 laid out together — years, odds, cost, fresher pay — with comparison bars and the global route split by country.</p><span class="go">Open the Explorer →</span></button>
+        <button type="button" class="level-card card" data-go="reactor"><span class="level-tag level-tag--pink">LEVEL 3 · GO DEEP</span><h3>Pathway Reactor</h3><p>The full chain-reaction map: per-step metadata, seat and sponsorship search, Round Tracker, weighted Compare, family progress, six languages.</p><span class="go">Open the Reactor →</span></button>
+      </div>
+      <div class="center"><button type="button" class="link-card" data-go="institution">Want to see real institution data? Open the Dhruva College page →</button></div>
+      <h3 class="also-h">Also in EduPath</h3>
+      <div class="more-grid">
+        <button type="button" class="more-card" data-go="start"><b>Get started</b><span>Answer six questions and get the routes ranked on what matters to you.</span></button>
+        <button type="button" class="more-card" data-go="careers"><b>Careers</b><span>Browse careers by category, including new and hybrid ones.</span></button>
+        <button type="button" class="more-card" data-go="digest"><b>Parent digest</b><span>A printable summary of where the family stands.</span></button>
+        <button type="button" class="more-card" data-go="deadlines"><b>Deadlines</b><span>Exam windows, reminders and a calendar file.</span></button>
+        <button type="button" class="more-card" data-go="business"><b>Business plan</b><span>The deck as a page, with where each gap stands.</span></button>
+        <button type="button" class="more-card" data-go="docs"><b>Documents</b><span>Read the BRD, spec and design brief in place.</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section compare" id="compare"><div class="wrap"><div class="compare__panel">
+    <div class="section-head section-head--center"><span class="pill">Compare</span><h2 class="section-title">Cheaper vs. faster — see both, then decide.</h2><p class="section-sub">Two real tracks to the same goal. Figures are illustrative.</p></div>
+    <div class="cmp-cards" id="homeCmp"></div>
+    <div class="center"><button type="button" class="btn-primary" data-go="app">Compare any two in the app →</button></div>
+  </div></div></section>
+
+  <section class="section coverage" id="coverage"><div class="wrap">
+    <div class="section-head section-head--center"><span class="pill">Coverage</span><h2 class="section-title">How much of each state's institution data is captured.</h2><p class="section-sub">Choose a state to search its institutions in the Pathway Reactor.</p></div>
+    <div id="covRoot"></div>
+  </div></section>
+
+  <section class="section testimonials"><div class="wrap">
+    <div class="section-head section-head--tight">
+      <div><span class="pill">Student stories</span><h2 class="section-title">Real students. Real success.</h2><p class="section-sub"><span>See how EduPath has helped learners achieve their dreams.</span> <span class="sample-tag">Sample stories</span></p></div>
+      <div class="slider-controls">
+        <button class="round-btn" type="button" data-slide="prev" aria-label="Previous stories"><svg class="icon icon--sm" aria-hidden="true"><use href="#icon-chevron-left"/></svg></button>
+        <button class="round-btn" type="button" data-slide="next" aria-label="Next stories"><svg class="icon icon--sm" aria-hidden="true"><use href="#icon-chevron-right"/></svg></button>
+      </div>
+    </div>
+    <div class="testimonial-track" id="testimonial-track" tabindex="0" role="region" aria-label="Student stories">
+      <figure class="testimonial card"><div class="testimonial__side"><img class="testimonial__avatar" src="assets/img/testimonial-sneha.jpg" alt="" width="80" height="80"></div><div><span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon"><use href="#icon-star"/></svg><svg class="icon"><use href="#icon-star"/></svg><svg class="icon"><use href="#icon-star"/></svg><svg class="icon"><use href="#icon-star"/></svg><svg class="icon"><use href="#icon-star"/></svg></span><blockquote>“EduPath helped me choose the right course and prepare for JEE. Highly recommended!”</blockquote><figcaption><strong>Sneha Reddy</strong><span>Software Engineer</span></figcaption></div></figure>
+      <figure class="testimonial card"><div class="testimonial__side"><img class="testimonial__avatar" src="assets/img/testimonial-arjun.jpg" alt="" width="82" height="80"></div><div><span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon"><use href="#icon-star"/></svg><svg class="icon"><use href="#icon-star"/></svg><svg class="icon"><use href="#icon-star"/></svg><svg class="icon"><use href="#icon-star"/></svg><svg class="icon"><use href="#icon-star"/></svg></span><blockquote>“Great platform for career guidance and resources. It made my decision easy!”</blockquote><figcaption><strong>Arjun Kumar</strong><span>Full Stack Developer</span></figcaption></div></figure>
+      <figure class="testimonial card"><div class="testimonial__side"><img class="testimonial__avatar" src="assets/img/testimonial-priya.jpg" alt="" width="82" height="80"></div><div><span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon"><use href="#icon-star"/></svg><svg class="icon"><use href="#icon-star"/></svg><svg class="icon"><use href="#icon-star"/></svg><svg class="icon"><use href="#icon-star"/></svg><svg class="icon"><use href="#icon-star"/></svg></span><blockquote>“The expert advice and mock tests are amazing!”</blockquote><figcaption><strong>Priya Sharma</strong><span>Product Designer</span></figcaption></div></figure>
+    </div>
+  </div></section>
+
+  <section class="section" id="subOffer" aria-labelledby="subOfferH"><div class="wrap">
+    <div class="section-head section-head--center"><span class="pill">SUBSCRIPTION OFFER · ILLUSTRATION</span>
+      <h2 class="section-title" id="subOfferH">What a paid plan could include.</h2>
+      <p class="section-sub">The map, the Finder and the comparison stay free. These are proposed plans, shown here for tracking only: the prices are illustrative and not confirmed, and nothing on this page can be bought or signed up for.</p></div>
+    <div class="sub-grid">
+      <div class="sub-card"><span class="sub-tag">FREE</span><h3>Visitor</h3><div class="sub-price">₹0</div><ul><li>Pathway Reactor and Finder</li><li>Compare two options</li><li>Deadlines and exam windows</li><li>No sign-in needed</li></ul></div>
+      <div class="sub-card"><span class="sub-tag">FREE</span><h3>Registered</h3><div class="sub-price">₹0</div><ul><li>Saved shortlist and profile</li><li>Family link and notices</li><li>Reminders</li><li>Application profile</li></ul></div>
+      <div class="sub-card sub-main"><span class="sub-tag">PROPOSED · PAID</span><h3>Family Plus</h3><div class="sub-price">about ₹99–199 <small>a month</small></div><div class="sub-alt">or about ₹999–1,499 a year</div><ul><li>Unlimited saved plans and comparisons</li><li>Printable Parent Digest</li><li>Shared shortlist with change alerts</li><li>Deadline tracking across applications</li><li>Document checklist</li></ul></div>
+      <div class="sub-card"><span class="sub-tag">PROPOSED · ADD-ON</span><h3>Counselling</h3><div class="sub-price">about ₹499–1,499 <small>a session</small></div><ul><li>Expert Q&amp;A, live or in writing</li><li>Plan B review after a result</li><li>Sold separately from the plan</li></ul></div>
+    </div>
+    <p class="sub-note">Application fees are passed through to the institution and are not part of any plan. Paying never changes how institutions are ranked. Prices are starting hypotheses to test with families, not an offer. This section is not linked to sign-in, accounts, payment or access levels. Translations of this section are drafts that no person has reviewed.</p>
+  </div></section>
+
+  <section class="section closing"><div class="wrap center">
+    <h2 class="section-title section-title--xl"><span>One goal. Four routes.</span> <span class="text-gradient">Your call.</span></h2>
+    <p class="section-sub">Parents see the numbers and sources. Students see the map. Same plan.</p>
+    <button type="button" class="btn-primary" data-go="reactor">Start with the Reactor →</button>
+  </div></section>
+
+  <section class="cta"><div class="wrap"><div class="cta__banner">
+    <img class="cta__trophy" src="assets/img/cta-trophy.png" alt="" width="150" height="126">
+    <div class="cta__text"><h2>Ready to take the next step?</h2><p>Start your journey towards a brighter future with EduPath.</p></div>
+    <button type="button" class="btn btn--white btn--lg" data-go="start"><span>Get started free</span> <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg></button>
+  </div></div></section>
+  <div class="disclaimer">DEMO CONTENT · REFERENCE SCENARIO: ADITI, CLASS 10, CBSE, GOAL = ASTROPHYSICIST · ALL FIGURES ARE ILLUSTRATIVE, NOT VERIFIED ADMISSIONS DATA</div>
+</main>
+
+<!-- ================= COURSES ================= -->
+<main class="view" id="view-courses"><div class="wrap inst-wrap">
+  <div class="inst-head"><div class="tag">COURSES</div><h1>Find the right course for your goals</h1><div class="where">Twenty degree courses after Class 12 and twenty newer postgraduate courses, grouped by field. Save the ones you like to your shortlist.</div></div>
+  <div class="page-tools"><input type="search" id="coQ" placeholder="Search courses" aria-label="Search courses" autocomplete="off"><div class="seg" role="group" aria-label="Course level"><button type="button" data-colevel="" class="on">All levels</button><button type="button" data-colevel="ug">After Class 12</button><button type="button" data-colevel="pg">Postgraduate</button></div></div>
+  <div class="filter-chips filter-chips--wrap" id="coChips" role="group" aria-label="Course categories"></div>
+  <p class="cr-count" id="coCount" role="status"></p>
+  <div class="course-list" id="coList"></div>
+  <p class="note">Course descriptions were supplied by the EduPath team. The Institution directory shows what could and could not be checked on an official page. <button type="button" class="linklike" id="coChecks">See the checks</button></p>
+</div></main>
+
+<!-- ================= RESOURCES ================= -->
+<main class="view" id="view-resources"><div class="wrap inst-wrap">
+  <div class="inst-head"><div class="tag">RESOURCES</div><h1>Everything you need, by what you want to do</h1><div class="where">Planning tools, lists and help, each one a tap away.</div></div>
+  <div class="res-groups">
+    <section><h2>Plan your route</h2><div class="res-list">
+      <button type="button" class="more-card" data-go="start"><b>Six-question start</b><span>Get the routes ranked on what matters to you.</span></button>
+      <button type="button" class="more-card" data-go="explorer"><b>Pathway Explorer</b><span>Four routes side by side: years, cost, odds, pay.</span></button>
+      <button type="button" class="more-card" data-go="reactor"><b>Pathway Reactor</b><span>Every step, seat category and scholarship.</span></button>
+    </div></section>
+    <section><h2>Choose what and where</h2><div class="res-list">
+      <button type="button" class="more-card" data-go="courses"><b>Courses</b><span>Degree and postgraduate courses by field.</span></button>
+      <button type="button" class="more-card" data-go="careers"><b>Careers</b><span>Browse by field, route in and interest.</span></button>
+      <button type="button" class="more-card" data-go="directory"><b>Institution directory</b><span>Details read from official websites, with sources.</span></button>
+      <button type="button" class="more-card" data-go="compare"><b>Compare institutions</b><span>Two to four side by side.</span></button>
+    </div></section>
+    <section><h2>Stay on time</h2><div class="res-list">
+      <button type="button" class="more-card" data-go="deadlines"><b>Deadlines</b><span>Exam windows, reminders and a calendar file.</span></button>
+      <button type="button" class="more-card" data-go="digest"><b>Parent digest</b><span>A printable summary for the family.</span></button>
+      <button type="button" class="more-card" data-go="applications"><b>My applications</b><span>Where each application stands.</span></button>
+    </div></section>
+    <section><h2>Get help</h2><div class="res-list">
+      <button type="button" class="more-card" data-go="faq"><b>FAQs</b><span>Short answers to common questions.</span></button>
+      <button type="button" class="more-card" data-go="help"><b>Help and counselling</b><span>Report a problem or ask for a session.</span></button>
+      <button type="button" class="more-card" data-go="suggest"><b>Suggest details</b><span>Tell us about a missing institution.</span></button>
+    </div></section>
+  </div>
+</div></main>
+
+<!-- ================= FAQs ================= -->
+<main class="view" id="view-faq"><div class="wrap inst-wrap narrow">
+  <div class="inst-head"><div class="tag">FAQS</div><h1>Questions families ask first</h1><div class="where">Short answers, with a link to the page that shows more.</div></div>
+  <div class="faq" id="faqList">
+    <details open><summary>Where should I start?</summary><p>If you know the career you want, use Map my path on the home page. If you are not sure, answer the six questions and EduPath ranks the routes on what matters to you. <button type="button" class="linklike" data-go="start">Answer six questions</button></p></details>
+    <details><summary>Which careers are fully mapped?</summary><p>Astrophysicist is the fully mapped route, with costs, odds and seat data. Other goals show an outline of the steps with their sources, and no figures. <button type="button" class="linklike" data-go="careers">Browse careers</button></p></details>
+    <details><summary>Can I rely on the costs, odds and dates?</summary><p>Not for a decision yet. The figures are illustrative and exam months are tentative. Confirm every date and fee on the official website before you act on it. <button type="button" class="linklike" data-go="deadlines">See exam windows</button></p></details>
+    <details><summary>Where does the institution information come from?</summary><p>It is read from each institution's own public website or an official list, and each entry names its source. Anything a site did not say is shown as missing. <button type="button" class="linklike" data-go="directory">Open the directory</button></p></details>
+    <details><summary>Do I need an account?</summary><p>No. You can explore, compare and use the Pathway Reactor without one. An account adds applications, notices and the family link. <button type="button" class="linklike" data-go="signin">Sign in or register</button></p></details>
+    <details><summary>How do parents and students share a plan?</summary><p>Save routes, careers or courses to the shortlist. Each of you marks what you like, and EduPath shows where you agree. The parent digest turns it into a printable summary. <button type="button" class="linklike" data-go="digest">Open the parent digest</button></p></details>
+    <details><summary>Is EduPath free?</summary><p>The map, the Finder and the comparison stay free. The paid plans on the home page are proposals with illustrative prices, and nothing can be bought. <button type="button" class="linklike" data-scroll="subOffer">See the proposed plans</button></p></details>
+    <details><summary>Does paying change how institutions are ranked?</summary><p>No. Paying never changes how institutions are ranked.</p></details>
+    <details><summary>Which languages are available?</summary><p>English and Hindi across the site. Telugu, Spanish, French and Arabic cover the menus and several pages, and the Pathway Reactor works in all six. Use the language list at the top of the page.</p></details>
+    <details><summary>I found something wrong. How do I report it?</summary><p>Use Help to report wrong information, or Suggest details to add something that is missing. <button type="button" class="linklike" data-go="help">Report a problem</button></p></details>
+  </div>
+  <div class="inst-card faq-more"><div><h2>Still have a question?</h2><p class="lead">Write to EduPath or ask for a counselling session.</p></div><button type="button" class="btn-primary" data-go="help">Go to Help →</button></div>
+</div></main>
+
+<!-- ================= ABOUT, PRIVACY, TERMS ================= -->
+<main class="view" id="view-about"><div class="wrap inst-wrap narrow">
+  <div class="inst-head"><div class="tag">ABOUT</div><h1>One plan, two lenses</h1><div class="where">EduPath maps the routes from a student's grade today to the career they want. Students see the map. Parents see the numbers and sources.</div></div>
+  <div class="inst-card"><h2>What EduPath does</h2><p class="lead">It lays out every route to a goal with its exams, full costs, odds and outcomes, so a family can compare them before choosing.</p></div>
+  <div class="inst-card"><h2>How we handle facts</h2><p class="lead">Every institution detail names its source and the date it was read. If a source does not say something, EduPath shows it as missing.</p></div>
+  <div class="inst-card"><h2>Where the product stands</h2><p class="lead">This is a working demonstration. Sign-in, payments and applications are simulated, and nothing is sent to a real institution.</p><div class="btn-row"><button type="button" class="primary" data-go="start">Get started</button><button type="button" data-go="faq">Read the FAQs</button></div></div>
+</div></main>
+<main class="view" id="view-privacy"><div class="wrap inst-wrap narrow">
+  <div class="inst-head"><div class="tag">PRIVACY</div><h1>Your information in this demonstration</h1><div class="where">Draft wording. A legal review is needed before EduPath is published.</div></div>
+  <div class="inst-card"><h2>What is kept, and where</h2><p class="lead">Your answers, shortlist, reminders and demo account stay in this browser tab. They disappear when you reload the page, unless you turn on browser storage.</p></div>
+  <div class="inst-card"><h2>What is sent</h2><p class="lead">Nothing is sent to a server, a college or a sign-in provider. If you use the WhatsApp or Email buttons, the text goes to that app when you press send.</p></div>
+  <div class="inst-card"><h2>Students under 18</h2><p class="lead">A parent or guardian gives consent from the Account page, and can withdraw it there.</p><div class="btn-row"><button type="button" class="primary" data-go="account">Open my account</button><button type="button" data-go="help">Ask a privacy question</button></div></div>
+</div></main>
+<main class="view" id="view-terms"><div class="wrap inst-wrap narrow">
+  <div class="inst-head"><div class="tag">TERMS OF USE</div><h1>Using this demonstration</h1><div class="where">Draft wording. A legal review is needed before EduPath is published.</div></div>
+  <div class="inst-card"><h2>Guidance, not a promise</h2><p class="lead">Costs, odds, pay and dates are illustrative. They are not verified admissions data, so confirm them with the official source before you decide.</p></div>
+  <div class="inst-card"><h2>Nothing is bought or submitted</h2><p class="lead">Applications and payments are simulated. No money is taken and no application reaches an institution.</p></div>
+  <div class="inst-card"><h2>Institutions</h2><p class="lead">Being listed does not mean an institution has a partnership with EduPath or has confirmed its details.</p></div>
+</div></main>
+
+<!-- ================= APP CONCEPT ================= -->
+<main class="view" id="view-app">
+  <div class="wrap"><div class="app-grid">
+    <div class="phone-stage"><div class="phone"><div class="screen">
+      <div class="screen-body">
+        <div class="scr on" id="s-path">
+          <div class="greet">Hey Aditi 👋 your path</div>
+          <div class="goal-card"><div class="tag" id="pTrackTag">TRACK C · ENGINEERING-PHYSICS</div><div class="gt">Astrophysicist 🌌</div></div>
+          <div class="path-map"><div class="path-line"></div><div id="pathNodes"></div></div>
+          <div class="tapnote">Tap a step to mark it done</div>
+        </div>
+        <div class="scr" id="s-tracks">
+          <div class="greet"><b>4 routes</b> to Astrophysicist</div>
+          <div class="deck" id="deck"></div>
+          <div class="deck-ctrl"><button id="dPrev">←</button><span class="deck-pos" id="dPos">1 of 4</span><button id="dNext">→</button></div>
+          <div class="choose-row"><button class="choose" id="dChoose">Choose this track</button><button type="button" class="starbtn" id="dStar" aria-label="Shortlist this track" aria-pressed="false">☆</button></div>
+        </div>
+        <div class="scr" id="s-cmp">
+          <div class="greet"><b>Compare</b> two tracks</div>
+          <div class="mh">Pick two</div><div class="chips" id="cPick"></div>
+          <div class="mh">What matters most?</div><div class="chips" id="cPri"></div>
+          <div id="cOut"></div>
+        </div>
+        <div class="scr" id="s-fam">
+          <div class="greet"><b>Family</b> view</div>
+          <div class="fam"><div class="r">Parent / Guardian</div><div class="n">Rohan Sharma</div><div class="m">Linked 🔗 sees the same plan</div></div>
+          <div class="fam"><div class="r">Student</div><div class="n">Aditi Sharma</div><div class="m" id="famMeta"></div></div>
+          <div class="mh" style="margin-top:14px;">Progress</div>
+          <div class="pbar"><i id="famBar"></i></div>
+          <div class="m" style="font-size:11.5px; color:var(--dim); margin-top:7px;" id="famCount"></div>
+          <div id="famList" style="margin-top:8px; font-size:11.5px; color:var(--dim);"></div>
+          <div class="tapnote" style="margin-top:12px;">Demo only · resets on reload</div>
+        </div>
+      </div>
+      <div class="tabbar" id="tabbar">
+        <button data-s="path" class="active"><span class="ic">🗺️</span>Path</button>
+        <button data-s="tracks"><span class="ic">🃏</span>Tracks</button>
+        <button data-s="cmp"><span class="ic">⚖️</span>Compare</button>
+        <button data-s="fam"><span class="ic">👪</span>Family</button>
+      </div>
+    </div></div></div>
+    <div class="app-info">
+      <span class="pill">● APP CONCEPT</span>
+      <h1>The same plan, in your pocket.</h1>
+      <p>This is a working mock of the student app: everything on the phone is live and shares one data set with the Explorer and the Reactor.</p>
+      <ul>
+        <li><i>●</i><span><b>Tracks</b> — swipe or tap the arrows to move through the four routes, then choose one.</span></li>
+        <li><i>●</i><span><b>Path</b> — your chosen track as a glowing route. Tap a step to mark it done.</span></li>
+        <li><i>●</i><span><b>Compare</b> — pick two tracks and what you care about (cost, speed, odds, pay); the verdict re-weights.</span></li>
+        <li><i>●</i><span><b>Family</b> — a linked parent sees the same progress. Linking is a demo, with no real accounts.</span></li>
+      </ul>
+      <button class="btn-primary" data-go="reactor">See it with every detail →</button>
+    </div>
+  </div></div>
+  <div class="disclaimer">APP CONCEPT · ILLUSTRATIVE DATA · MOBILE-FIRST VIEW SHOWN IN A PHONE FRAME</div>
+</main>
+
+<!-- ================= EXPLORER ================= -->
+<main class="view" id="view-explorer">
+  <div class="wrap">
+    <div class="ex-top"><div class="crumb">Pathways / <b>Astrophysicist</b></div><div class="profile-chip">🧑‍🎓 <b>Aditi</b> · <span class="chip-edu">Class 10</span> · <span class="chip-board">CBSE</span></div></div>
+    <div class="goal-hero"><div class="tag">YOUR GOAL</div><h1>🌌 Astrophysicist</h1>
+      <p>Four real routes from where you are now (Class 10) to a research career in astrophysics — compared on time, cost, competition and fresher pay. All timelines are counted from Class 10, including the 2 shared years below.</p></div>
+    <div class="quick" id="exQuick"></div>
+    <div class="trunk">
+      <div class="n"><span class="ic">📍</span><div><b>Class 10</b><span>You are here</span></div></div><span style="color:var(--dim2)">→</span>
+      <div class="n"><span class="ic">🧪</span><div><b>Class 11–12 · Science (PCM)</b><span>2 yrs · mandatory for every track below</span></div></div>
+      <div class="fork">then your path forks into 4 ↓</div>
+    </div>
+    <div class="tracks" id="exTracks"></div>
+
+    <div class="ex-h">Side by side</div>
+    <div class="ex-sub">Bars use the middle of each range so they can be compared at a glance — see the exact ranges on each card.</div>
+    <div class="toggle" id="exToggle">
+      <button data-m="years" class="on">Total years</button><button data-m="cost">Total cost</button><button data-m="pay">Fresher pay</button><button data-m="odds">Odds</button>
+    </div>
+    <div class="bars" id="exBars"></div>
+
+    <div class="exlink"><span><b>Want every step, exam date, cutoff and seat category?</b> The Reactor holds the full metadata for each step.</span><button class="btn-primary" data-go="reactor">Open the Reactor →</button></div>
+  </div>
+  <div class="disclaimer">ILLUSTRATIVE EXAMPLE — FIGURES ARE INDICATIVE FOR PRODUCT DEMONSTRATION, NOT VERIFIED ADMISSIONS DATA</div>
+</main>
+
+<!-- ================= INSTITUTION ================= -->
+<main class="view" id="view-institution">
+  <div class="wrap inst-wrap" id="instRoot"></div>
+  <div class="disclaimer">REAL-DATA EXAMPLE · SELF-REPORTED BY THE INSTITUTION (TIER 3) · NOT PART OF THE ASTROPHYSICS REFERENCE SCENARIO · NOT INDEPENDENTLY VERIFIED</div>
+</main>
+
+<!-- ================= GET STARTED (conversational onboarding) ================= -->
+<main class="view" id="view-start">
+  <div class="wrap inst-wrap">
+    <div class="inst-head" style="margin-bottom:16px;"><div class="tag">GET STARTED</div><h1>Tell me where you are. I'll map the rest.</h1><div class="where">Six quick questions. Tap an answer; you can go back one answer at any time.</div></div>
+    <div class="chat" role="region" aria-label="Onboarding conversation">
+      <div class="chat-log" id="chatLog" role="log" aria-live="polite"></div>
+      <div class="chat-chips" id="chatChips" role="group" aria-label="Quick replies"></div>
+      <div class="chat-ctl"><button type="button" id="chatBack">← Back one answer</button><button type="button" id="chatReset">Start over</button><span class="chat-prog" id="chatProg"></span></div>
+    </div>
+    <p class="mod-note" style="max-width:760px;margin:0 auto 30px;"><span>Not sure what you want to become?</span> <button type="button" class="linklike" data-go="careers">Browse careers by category →</button> <span>Answers stay in this browser session and are not saved to an account. The category question is optional: it only pre-selects the seat tables, and you can skip it.</span></p>
+  </div>
+  <div class="disclaimer">ONBOARDING DEMO · ONLY THE ASTROPHYSICIST ROUTE IS MAPPED · FIGURES ARE ILLUSTRATIVE</div>
+</main>
+
+<!-- ================= CAREERS (BL-7, first slice) ================= -->
+<main class="view" id="view-careers">
+  <div class="wrap inst-wrap">
+    <div class="inst-head" style="margin-bottom:16px;"><div class="tag">CAREER CATEGORIES</div><h1>Browse careers by what you study, what you do and how you get there.</h1><div class="where">Every career is tagged on four separate dimensions, so one career can appear in several places. New and hybrid careers are included, and labelled honestly.</div></div>
+    <div id="crStaff" data-staff></div><div id="crEditor" data-staff></div>
+    <div class="inst-card">
+      <div class="cr-search"><input type="search" id="crSearch" placeholder="Search by name or by another name for it" aria-label="Search careers" autocomplete="off"><button type="button" id="crClear">Clear filters</button></div>
+      <div id="crFilters"></div>
+      <p class="mod-note" style="margin-top:10px;">Field of study uses UNESCO's ISCED-F 2013 broad fields. Occupation group uses the divisions of India's National Classification of Occupations 2015. Route in is EduPath's own list. Interest uses the six Holland types and is for discovery only: it never changes any ranking. A filled tag is the primary value and an outlined tag is a secondary one.</p>
+      <div class="cr-count" id="crCount" role="status" aria-live="polite"></div>
+    </div>
+    <div class="cr-grid" id="crGrid"></div>
+    <p class="mod-note" id="crVer" data-keep></p><div class="inst-card" id="crSuggest"><h2>Can't find your career?</h2><p class="lead" style="margin-bottom:0;">Tell us what it is called and what it involves.</p>
+      <textarea id="crText" placeholder="For example: drone mapping surveyor" aria-label="Suggest a career"></textarea>
+      <button type="button" class="primary" id="crSend">Send suggestion</button><div id="crMsg" role="status" aria-live="polite" data-keep></div><div id="crSugList" data-keep></div></div>
+  </div>
+  <div class="disclaimer">CAREER CATEGORIES · NEW AND HYBRID CAREERS INCLUDED · CLASSIFICATIONS ARE PROVISIONAL · NO SALARY OR ODDS ARE SHOWN FOR CAREERS WITHOUT A SOURCE</div>
+</main>
+
+<!-- ================= GROUPS AND ACCESS (demo) ================= -->
+<main class="view" id="view-access">
+  <div class="wrap inst-wrap">
+    <div class="inst-head" style="margin-bottom:16px;"><div class="tag">GROUPS AND ACCESS</div><h1>Who may add, modify or terminate careers.</h1><div class="where">A working demonstration of access by user group. This page is for staff and is in English only.</div></div>
+    <div class="ac-warn"><b>Demo only.</b> There is no sign-in and nothing on this page is secure: anyone can pick any group. It shows how access by user group would behave, so it can be judged before it is built properly. Real enforcement needs accounts and a server (backlog item BL-2). Everything here lasts for this browser session only.</div>
+    <div class="inst-card"><h2>You are viewing as</h2><label for="accGroup" class="mod-note">Pick a group to see what it can do on the Careers page.</label><div class="ac-inline"><select id="accGroup" aria-label="Demo group"></select><label for="accActor" class="mod-note">acting as</label><select id="accActor" aria-label="Acting as" style="background:var(--c-white);border:1px solid var(--c-border-strong);color:var(--text);border-radius:10px;padding:9px 12px;font-size:14px;min-width:200px;"></select></div><div class="ac-sum" id="accSummary"></div></div>
+    <div class="inst-card"><h2>Permission matrix: careers</h2><p class="lead" id="accMatrixNote" style="margin-bottom:8px;"></p><div class="tblwrap"><table class="itbl ac-tbl" id="accMatrix"></table></div><div id="accAdmin"></div></div>
+    <div class="inst-card"><h2>Groups and members</h2><div id="accGroups"></div></div>
+    <div class="inst-card"><h2>Data domains: who may view, submit, update and approve</h2><div id="accDomains"></div></div>
+    <div class="inst-card"><h2>Who can see what in the Pathway Reactor</h2><div id="accPolicy"></div></div>
+    <div class="inst-card"><h2>Audit log</h2><div id="accLog"></div></div>
+    <div class="inst-card"><h2>What this demonstration does not do</h2><ul class="gaplist"><li><i>•</i><span>It does not sign anyone in. The group is a switch, not an identity.</span></li><li><i>•</i><span>It does not route a change for approval. A group with the right makes the change directly; a real version would send changes from non-reviewers to the Taxonomy Reviewers first (BRD FR-20.8 and FR-15.4).</span></li><li><i>•</i><span>It keeps nothing after the page is reloaded, and the audit log is only as durable as the page.</span></li><li><i>•</i><span>It covers one data domain, careers. The same model is meant for institution data, fees, exam dates and translations (BRD §6.15).</span></li><li><i>•</i><span>"Terminate" retires a career: it is hidden from families and can be restored, and it is never deleted, so what people saved keeps working.</span></li></ul></div>
+  </div>
+  <div class="disclaimer">DEMO ONLY · NO SIGN-IN · NOT SECURE · SESSION ONLY · STAFF PAGE, ENGLISH ONLY</div>
+</main>
+
+<main class="view" id="view-directory"><div class="wrap inst-wrap"><div id="dirRoot"></div></div><div class="disclaimer">READ FROM PUBLIC WEBSITES ON 11 OCT 2026 · NOT CONFIRMED BY THE INSTITUTIONS · DEMO DATA</div></main>
+<main class="view" id="view-compare"><div class="wrap inst-wrap"><div id="cmpRoot"></div></div><div class="disclaimer">DEMO ONLY · WHAT EDUPATH HOLDS, WITH THE DATE IT WAS LAST CHECKED · NOT CONFIRMED BY INSTITUTIONS</div></main>
+<main class="view" id="view-counsellor"><div class="wrap inst-wrap"><div id="ccRoot"></div></div><div class="disclaimer">DEMO ONLY · A DEMONSTRATION LOGIN · NOTHING IS SENT</div></main>
+<main class="view" id="view-help"><div class="wrap inst-wrap"><div id="helpRoot"></div></div><div class="disclaimer">DEMO ONLY · NOTHING IS SENT · REQUESTS LAST UNTIL YOU RELOAD THE PAGE UNLESS BROWSER STORAGE IS ON</div></main>
+<main class="view" id="view-suggest"><div class="wrap inst-wrap"><div id="sgRoot"></div></div><div class="disclaimer">DEMO ONLY · NOTHING IS SENT · SUGGESTIONS LAST UNTIL YOU RELOAD THE PAGE</div></main>
+
+<main class="view" id="view-superadmin" data-staff>
+  <div class="wrap inst-wrap">
+    <div class="inst-head" style="margin-bottom:16px;"><div class="tag">SUPER ADMIN</div><h1>Full control of the records, with a log of every change.</h1><div class="where">A working demonstration of a Super Admin who can create, read, update and delete records anywhere in the app. This page is for staff and is in English only.</div></div>
+    <div id="saRoot"></div>
+  </div>
+  <div class="disclaimer">DEMO ONLY · PRINTED PASSCODE · NOT SECURE · SESSION ONLY · STAFF PAGE, ENGLISH ONLY</div>
+</main>
+
+<!-- ================= SIGN IN / REGISTER, MY ACCOUNT (demonstration) ================= -->
+<main class="view" id="view-signin"><div class="wrap inst-wrap"><div id="siRoot"></div></div><div class="disclaimer">DEMO ONLY · NO REAL SIGN-IN · NOTHING IS SENT · ACCOUNTS LAST UNTIL YOU RELOAD THE PAGE</div></main>
+<main class="view" id="view-account"><div class="wrap inst-wrap"><div id="myRoot"></div></div><div class="disclaimer">DEMO ONLY · NO REAL SIGN-IN · NOTHING IS SENT · ACCOUNTS LAST UNTIL YOU RELOAD THE PAGE</div></main>
+
+<!-- ================= LANGUAGE COVERAGE (BL-1): one page for the app and the Reactor ================= -->
+<main class="view" id="view-languages">
+  <div class="wrap inst-wrap">
+    <div class="inst-head" style="margin-bottom:16px;"><div class="tag">LANGUAGE COVERAGE</div><h1>Which languages are translated, and what is still missing.</h1><div class="where">One page for the EduPath app and the Pathway Reactor. Counted from the tables each product reads, so it cannot disagree with what people see. This page is for staff and translators. Its translations are drafts that no native speaker has reviewed.</div></div>
+    <div class="inst-card"><h2>Default language</h2><p class="lead" style="margin-bottom:8px;">Everything below is measured against the default language: the strings it has, and how many of them each other language also has.</p><div class="ac-inline"><label for="lcDef" class="mod-note">Default (source) language:</label><select id="lcDef" aria-label="Default language"></select></div><p class="lc-note" id="lcDefNote" style="margin-top:8px;"></p></div>
+    <div id="lcRoot"></div>
+  </div>
+  <div class="disclaimer">STAFF PAGE · COUNTED FROM THE LIVE TABLES · TRANSLATIONS ARE DRAFTED, NOT YET REVIEWED BY NATIVE SPEAKERS</div>
+</main>
+
+<!-- ================= DATA APPROVAL (BL-2, demonstration) ================= -->
+<main class="view" id="view-approval">
+  <div class="wrap inst-wrap">
+    <div class="inst-head" style="margin-bottom:16px;"><div class="tag">DATA APPROVAL</div><h1>Institution data is used only after it is approved.</h1><div class="where">A working demonstration of submissions, review, a trusted API channel and checks against recognised bodies, on the Dhruva College page. This page is for staff and is in English only.</div></div>
+    <div class="ac-warn"><b>Demo only.</b> There is no sign-in, so "acting as" is a switch anyone can flip, and nothing here is secure. Everything lasts for this browser session. What is real is the behaviour: who may do what is checked in every action, a submitter can never approve their own submission, and an approved value changes what the institution page shows, with an honest label.</div>
+    <div class="inst-card"><h2>You are acting as</h2><div class="ac-sum" id="apWho"></div></div>
+    <div id="apRoot"></div>
+  </div>
+  <div class="disclaimer">DEMO ONLY · NO SIGN-IN · NOT SECURE · SESSION ONLY · STAFF PAGE, ENGLISH ONLY</div>
+</main>
+
+<!-- ================= APPLICATION FORM MODULE (BL-4, demonstration) ================= -->
+<main class="view" id="view-appprofile"><div class="wrap inst-wrap" id="apRootProfile"></div><div class="disclaimer">DEMONSTRATION · NOTHING IS SENT · THIS BROWSER TAB ONLY</div></main>
+<main class="view" id="view-notices"><div class="wrap inst-wrap" id="nxRoot"></div><div class="disclaimer">DEMONSTRATION · NO EMAIL IS REALLY SENT</div></main>
+<main class="view" id="view-demologins" data-staff><div class="wrap inst-wrap" id="dlRoot"></div><div class="disclaimer">DEMONSTRATION · PASSWORDS ARE PRINTED ON THIS PAGE · NOTHING HERE IS SECURE · NOTHING IS SENT</div></main>
+<main class="view" id="view-instportal"><div class="wrap inst-wrap" id="ptRoot"></div><div class="disclaimer">DEMONSTRATION · SAMPLE PASSWORDS ARE PRINTED · NOTHING IS SENT TO ANY REAL INSTITUTION</div></main>
+<main class="view" id="view-clearing"><div class="wrap inst-wrap" id="chRoot"></div><div class="disclaimer">SANDBOX · NO AGREEMENT WITH ANY INSTITUTION OR BODY EXISTS</div></main>
+<div id="ptPrintArea" aria-hidden="true"></div>
+<main class="view" id="view-apply"><div class="wrap inst-wrap" id="apRootApply"></div><div class="disclaimer">DEMONSTRATION · NOTHING IS SENT TO THE COLLEGE · NO MONEY IS TAKEN</div></main>
+<main class="view" id="view-applications"><div class="wrap inst-wrap" id="apRootMine"></div><div class="disclaimer">DEMONSTRATION · NOTHING IS SENT TO THE COLLEGE · NO MONEY IS TAKEN</div></main>
+<main class="view" id="view-appdesk">
+  <div class="wrap inst-wrap">
+    <div class="inst-head" style="margin-bottom:16px;"><div class="tag">APPLICATIONS DESK</div><h1>Where applications are received, tracked and refunded.</h1><div class="where">The college's side of the application module, with the settings, the failures and the payments. This page is for staff and is in English only.</div></div>
+    <div class="ac-warn"><b>Demo only.</b> There is no sign-in, so "acting as" is a switch, nothing here is secure, and nothing is really sent or paid. Everything lasts for this browser session.</div>
+    <div class="inst-card"><h2>You are acting as</h2><div class="ac-sum" id="adWho"></div></div>
+    <div id="apRootDesk"></div>
+  </div>
+  <div class="disclaimer">DEMO ONLY · NO SIGN-IN · NOT SECURE · SESSION ONLY · STAFF PAGE, ENGLISH ONLY</div>
+</main>
+
+<!-- ================= DEADLINES ================= -->
+<main class="view" id="view-deadlines">
+  <div class="wrap inst-wrap">
+    <div class="inst-head" style="margin-bottom:16px;"><div class="tag">DEADLINES</div><h1>Exam windows, in one place.</h1><div class="where">What opens when, which windows you are in now, and a calendar file for the ones you want to be reminded about.</div></div>
+    <div class="dl-banner">⚠ These are <b>tentative months</b> from EduPath's illustrative data, not official dates. Confirm every date with the exam's official site before acting on it.</div>
+    <div class="dl-cards" id="dlCards"></div>
+    <div class="inst-card"><h2>The year at a glance</h2><p class="lead" style="margin-bottom:6px;">The current month is outlined.</p><div class="tblwrap"><table class="yr" id="dlYear"></table></div>
+      <div class="lgd"><span><i style="background:var(--c-primary)"></i>Application window</span><span><i style="background:#84cc16"></i>Exam month</span><span><i style="background:#2dd4bf"></i>Window, as listed</span><span><i style="background:#c9cbe0"></i>Rolling sittings</span></div></div>
+    <div class="inst-card"><h2>My reminders</h2><div id="dlReminders"></div></div>
+    <div class="inst-card"><h2>Not tracked</h2><p class="lead" style="margin-bottom:0;">The Dhruva College of Management source does not publish admission dates, so nothing is tracked for it. Scholarship closing dates are not in the data either; the Scholarships card shows a closing date only when its source gave one.</p></div>
+  </div>
+  <div class="disclaimer">TENTATIVE WINDOWS · ILLUSTRATIVE DATA · REMINDERS RESET WHEN YOU RELOAD · CALENDAR FILE IS A DOWNLOAD, NOT A SYNC</div>
+</main>
+
+<!-- ================= PARENT DIGEST ================= -->
+<main class="view" id="view-digest">
+  <div class="wrap inst-wrap"><div class="dg" id="dgRoot"><div class="dg-loading">Preparing the digest…</div></div></div>
+  <div class="disclaimer">PARENT DIGEST · ILLUSTRATIVE DATA · SHORTLIST, PROGRESS AND REMINDERS ARE FROM THIS BROWSER SESSION</div>
+</main>
+
+<!-- ================= BUSINESS PLAN ================= -->
+<main class="view" id="view-business">
+  <div class="wrap inst-wrap" id="bzRoot"></div>
+  <div class="disclaimer">BUSINESS PLAN · FROM THE AUGUST 2026 DECK · FINANCIAL FIGURES ARE DIRECTIONAL PLACEHOLDERS, NOT A FORECAST</div>
+</main>
+
+<!-- ================= DOCUMENTS ================= -->
+<main class="view" id="view-docs">
+  <div class="wrap inst-wrap">
+    <div class="docs-layout">
+      <aside class="docs-side" aria-label="Documents">
+        <div class="docs-pick" role="group" aria-label="Choose a document" id="docPick"></div>
+        <input type="search" id="docSearch" placeholder="Find in this document" aria-label="Find in this document" autocomplete="off">
+        <div class="docs-hits" id="docHits"></div>
+        <nav id="docToc" aria-label="Contents of this document"></nav>
+        <div class="docs-files"><div style="margin-bottom:4px;">Other files (open from the same folder):</div>
+          <a href="EduPath_Complete_Project_Documentation.docx" download>Complete documentation (.docx)</a><a href="EduPath_BRD_Redline.docx" download>BRD redline (.docx)</a><a href="EduPath_Business_Plan.pptx" download>Business plan deck (.pptx)</a><a href="EduPath_Master_Data_Workbook.xlsx" download>Data workbook (.xlsx)</a><a href="EduPath_Binding_Audit.xlsx" download>Binding audit (.xlsx)</a></div>
+      </aside>
+      <article class="docs-body"><div class="docs-bar"><b id="docTitle"></b><small id="docStamp" style="color:var(--dim2);font-family:var(--mono);font-size:10.5px;"></small><button type="button" id="docDl">⬇ Download .md</button><button type="button" id="docPrint">🖨 Print</button></div><div class="warnbox" id="docLangNote" style="display:none;" data-keep></div><div class="md" id="docBody"></div></article>
+    </div>
+  </div>
+  <div class="disclaimer">DOCUMENTS ARE EMBEDDED IN THIS PAGE AS THEY STOOD WHEN IT WAS BUILT · THE LINKED FILES OPEN ONLY FROM THE SAME FOLDER</div>
+</main>
+
+
+
+<!-- ================= REACTOR ================= -->
+<main class="view" id="view-reactor">
+  <div id="reactorLoading">Loading the Pathway Reactor…</div>
+  <iframe id="reactorFrame" title="EduPath Pathway Reactor"></iframe>
+</main>
+
+<!-- ================= FOOTER: shared by every page except the Reactor ================= -->
+<footer id="siteFooter" class="site-footer"><div class="wrap">
+  <div class="footer__top">
+    <div class="footer__brand"><a class="logo" href="#home" data-go="home" aria-label="EduPath home"><svg class="logo__mark" aria-hidden="true"><use href="#icon-logo"/></svg><span class="logo__text">EduPath</span></a><p>EduPath · one plan, two lenses</p><ul class="social" id="social" hidden></ul></div>
+    <nav aria-label="Footer" class="footer__nav">
+      <div><h2>Explore</h2><a href="#courses" data-go="courses">Courses</a><a href="#explorer" data-go="explorer">Pathway Explorer</a><a href="#reactor" data-go="reactor">Pathway Reactor</a><a href="#directory" data-go="directory">Institution directory</a><a href="#compare" data-go="compare">Compare institutions</a></div>
+      <div><h2>Career guidance</h2><a href="#start" data-go="start">Get started</a><a href="#careers" data-go="careers">Careers</a><a href="#deadlines" data-go="deadlines">Deadlines</a><a href="#digest" data-go="digest">Parent digest</a></div>
+      <div><h2>Support</h2><a href="#help" data-go="help">Help</a><a href="#faq" data-go="faq">FAQs</a><a href="#suggest" data-go="suggest">Suggest details</a><a href="#resources" data-go="resources">Resources</a></div>
+      <div><h2>EduPath</h2><a href="#about" data-go="about">About EduPath</a><a href="#instportal" data-go="instportal">Institution portal</a><a href="#privacy" data-go="privacy">Privacy</a><a href="#terms" data-go="terms">Terms of use</a></div>
+    </nav>
+  </div>
+  <div class="footer__bottom"><p>© <span id="year">2026</span> EduPath</p><p>All figures illustrative demo data</p></div>
+</div></footer>
+
+<!-- ================= SEARCH ================= -->
+<div class="search-dlg" id="searchDlg" role="dialog" aria-modal="true" aria-label="Search EduPath" hidden>
+  <div class="search-box"><div class="search-in"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><input type="search" id="gsQ" placeholder="Search courses, careers, institutions and pages" aria-label="Search courses, careers, institutions and pages" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="gsList"><button type="button" class="icon-btn" id="gsClose" aria-label="Close search"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button></div>
+  <div class="search-list" id="gsList" role="listbox" aria-label="Results"></div></div>
+</div>
+
+<div id="shortBackdrop"></div>
+<aside id="shortDrawer" aria-label="Shortlist" aria-hidden="true">
+  <div class="sd-head"><div><h2>★ Shortlist</h2><p>Saved for the whole family. Each person marks what they like; where you agree, it shows.</p></div><button type="button" id="shortClose" aria-label="Close shortlist">✕</button></div>
+  <div class="sd-viewer"><span>You are</span><div class="seg" role="group" aria-label="Who is looking"><button type="button" data-v="student">🎓 Student</button><button type="button" data-v="parent">👪 Parent</button></div></div>
+  <div class="sd-summary" id="sdSummary"></div>
+  <div class="sd-list" id="sdList"></div>
+  <div class="sd-foot">
+    <a id="sdWa" href="https://wa.me/" target="_blank" rel="noopener">💬 WhatsApp</a><a id="sdMail" href="mailto:">✉️ Email</a><button type="button" id="sdCopy">📋 Copy</button><button type="button" id="sdClear">Clear all</button>
+    <div class="sd-note">Session only: the shortlist resets when you reload. It is not saved to an account.</div>
+  </div>
+</aside>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/reactor-src.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/controls.js"></script>
+<script src="assets/js/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,506 @@
+/* EduPath: form controls. Loaded after styles.css and app.css, and also by the Pathway Reactor.
+   Every field, dropdown, checkbox, radio, file button, message, disclosure, scrollbar and tooltip gets its look here and nowhere else.
+   The dropdown list itself is opened by assets/js/controls.js. */
+:root {
+  --field-border: #8c91b9; /* 3:1 on white, so the edge of a field is visible to everyone */
+  --field-radius: 10px;
+  --field-ring: 0 0 0 3px rgba(91, 61, 245, 0.28);
+  --field-disabled: #f1f1f8;
+  --list-hover: #eef2ff; /* soft blue */
+  --caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%235b3df5' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  accent-color: var(--c-primary);
+}
+
+/* ---------- Fields ---------- */
+select,
+textarea,
+input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="button"], [type="submit"], [type="hidden"]) {
+  min-height: 42px;
+  max-width: 100%;
+  padding: 9px 13px;
+  border: 1px solid var(--field-border);
+  border-radius: var(--field-radius);
+  background-color: #fff;
+  color: var(--c-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    background-color 0.15s;
+}
+textarea {
+  min-height: 84px;
+  line-height: 1.55;
+  resize: vertical;
+}
+:is(input, textarea)::placeholder {
+  color: #666b90;
+  font-weight: 400;
+  opacity: 1;
+}
+:is(select, textarea, input):not([type="checkbox"], [type="radio"], [type="range"], [type="file"]):hover:not(:disabled, :focus) {
+  border-color: var(--c-primary);
+}
+:is(select, textarea, input):not([type="checkbox"], [type="radio"], [type="range"], [type="file"]):focus {
+  border-color: var(--c-primary);
+  outline: 2px solid transparent;
+  box-shadow: var(--field-ring);
+}
+:is(select, textarea, input):disabled {
+  border-color: var(--c-border-strong);
+  background-color: var(--field-disabled);
+  color: var(--c-muted);
+  opacity: 1;
+  cursor: not-allowed;
+}
+:is(select, textarea, input)[readonly] {
+  background-color: var(--c-surface-2);
+}
+:is(select, textarea, input)[aria-invalid="true"] {
+  border-color: var(--c-danger);
+  background-color: var(--c-danger-bg);
+}
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-inline-end: 36px;
+  background-image: var(--caret);
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+select:dir(rtl) {
+  background-position: left 12px center;
+}
+select[aria-expanded="true"] {
+  border-color: var(--c-primary);
+  box-shadow: var(--field-ring);
+}
+select:disabled {
+  background-image: none;
+  padding-inline-end: 13px;
+}
+
+input[type="search"] {
+  appearance: none;
+  -webkit-appearance: none;
+}
+input[type="search"]::-webkit-search-cancel-button {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  cursor: pointer;
+  background: var(--c-primary-50)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m7 7 10 10M17 7 7 17' stroke='%233b21b8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / 12px no-repeat;
+}
+input::-webkit-calendar-picker-indicator {
+  width: 18px;
+  height: 18px;
+  padding: 3px;
+  border-radius: 6px;
+  cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b3df5' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='3'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E")
+    center / 17px no-repeat;
+}
+input::-webkit-calendar-picker-indicator:hover {
+  background-color: var(--c-primary-50);
+}
+
+/* ---------- Checkboxes, radios, sliders, file buttons ---------- */
+input[type="checkbox"],
+input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 1.5px solid var(--field-border);
+  border-radius: 6px;
+  background: #fff center / 14px no-repeat;
+  vertical-align: -5px;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s,
+    box-shadow 0.15s;
+}
+input[type="radio"] {
+  border-radius: 50%;
+}
+:is(input[type="checkbox"], input[type="radio"]):hover:not(:disabled) {
+  border-color: var(--c-primary);
+  background-color: var(--c-primary-50);
+}
+input[type="checkbox"]:checked,
+input[type="checkbox"]:checked:hover:not(:disabled) {
+  border-color: var(--c-primary);
+  background-color: var(--c-primary);
+  background-image: var(--tick);
+}
+input[type="checkbox"]:indeterminate {
+  border-color: var(--c-primary);
+  background: var(--c-primary) linear-gradient(#fff, #fff) center / 10px 2.5px no-repeat;
+}
+input[type="radio"]:checked,
+input[type="radio"]:checked:hover:not(:disabled) {
+  border: 6px solid var(--c-primary);
+  background-color: #fff;
+}
+:is(input[type="checkbox"], input[type="radio"]):focus-visible {
+  outline: 2px solid var(--c-primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+input[type="radio"]:focus-visible {
+  border-radius: 50%;
+}
+:is(input[type="checkbox"], input[type="radio"]):disabled {
+  border-color: #c3c6dd;
+  background-color: var(--field-disabled);
+  cursor: not-allowed;
+}
+input[type="checkbox"]:checked:disabled {
+  border-color: #a39bd6;
+  background-color: #a39bd6;
+}
+input[type="radio"]:checked:disabled {
+  border-color: #a39bd6;
+  background-color: #fff;
+}
+label:has(> :is(input[type="checkbox"], input[type="radio"]):not(:disabled)) {
+  cursor: pointer;
+}
+input[type="range"] {
+  accent-color: var(--c-primary);
+  cursor: pointer;
+}
+input[type="file"] {
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-muted);
+  font-family: inherit;
+  font-size: 13.5px;
+}
+input[type="file"]::file-selector-button {
+  min-height: 38px;
+  margin-inline-end: 12px;
+  padding: 7px 16px;
+  border: 1.5px solid var(--c-border-strong);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--c-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    color 0.15s;
+}
+input[type="file"]::file-selector-button:hover {
+  border-color: var(--c-primary);
+  color: var(--c-primary);
+}
+
+/* pages set width:auto on some of these inline, which would collapse a box we draw ourselves */
+input[type="checkbox"],
+input[type="radio"] {
+  min-width: 20px;
+  min-height: 20px;
+}
+label:has(> :is(input[type="checkbox"], input[type="radio"])) {
+  font-size: 14.5px;
+}
+
+/* ---------- Dropdown list (one shared element, see controls.js) ---------- */
+.dd {
+  position: fixed;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 6px;
+  border: 1px solid var(--c-primary-line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow:
+    0 18px 44px rgba(44, 39, 120, 0.18),
+    0 2px 8px rgba(44, 39, 120, 0.08);
+  color: var(--c-ink);
+  font-family: var(--font, inherit);
+  font-size: 14px;
+}
+.dd[hidden] {
+  display: none;
+}
+.dd__list {
+  position: relative;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  outline: none;
+  border-radius: 9px;
+  -webkit-overflow-scrolling: touch;
+}
+.dd__group + .dd__group,
+.dd__opt + .dd__group {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--c-border);
+}
+.dd__head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 7px 12px 6px;
+  border-radius: 8px;
+  background: var(--c-primary-50);
+  color: var(--c-primary-700);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.dd__group .dd__opt {
+  padding-inline-start: 22px;
+}
+.dd__opt {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  min-height: 38px;
+  box-sizing: border-box;
+  margin-top: 2px;
+  padding: 9px 38px 9px 12px;
+  border-radius: 9px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.dd__opt:dir(rtl) {
+  padding-right: 12px;
+  padding-left: 38px;
+}
+.dd__group .dd__opt:dir(rtl) {
+  padding-right: 22px;
+}
+.dd__note {
+  color: var(--c-muted);
+  font-size: 12.5px;
+}
+.dd__opt.is-active {
+  background: var(--list-hover);
+  box-shadow: inset 0 0 0 1.5px var(--c-primary-line);
+}
+.dd__opt[aria-selected="true"] {
+  background: var(--c-primary-50);
+  color: var(--c-primary-700);
+  font-weight: 600;
+}
+.dd__opt[aria-selected="true"].is-active {
+  background: #e2dbff;
+}
+.dd__list:focus-visible .dd__opt.is-active {
+  box-shadow: inset 0 0 0 2px var(--c-primary);
+}
+.dd__opt[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 13px;
+  top: 13px;
+  width: 13px;
+  height: 7px;
+  border: solid var(--c-primary);
+  border-width: 0 0 2.4px 2.4px;
+  transform: rotate(-45deg);
+}
+.dd__opt:active {
+  background: #dcd4ff;
+}
+.dd__opt[aria-disabled="true"] {
+  background: none;
+  color: #8287a8;
+  cursor: not-allowed;
+}
+@media (pointer: coarse) {
+  .dd__opt {
+    min-height: 44px;
+    padding-block: 11px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dd:not([hidden]) {
+    animation: dd-in 0.13s ease-out;
+  }
+  @keyframes dd-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+}
+
+/* ---------- Messages under forms ---------- */
+:is(.ap-err, .ap-ok, .ac-err, .si-err, .lc-err):not(:empty) {
+  box-sizing: border-box;
+  min-height: 0;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--c-danger-line);
+  border-inline-start-width: 4px;
+  border-radius: var(--field-radius);
+  background: var(--c-danger-bg);
+  color: var(--c-danger);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.ap-ok:not(:empty) {
+  border-color: var(--c-success-line);
+  background: var(--c-success-bg);
+  color: var(--c-success);
+}
+:is(.ap-err, .ap-ok, .ac-err, .si-err, .lc-err) ul {
+  margin: 0;
+  padding-inline-start: 18px;
+  list-style: disc;
+}
+
+/* ---------- Expandable rows ---------- */
+.view summary:not(.faq summary) {
+  display: list-item;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--c-ink);
+}
+.view summary:not(.faq summary)::-webkit-details-marker {
+  display: none;
+}
+.view details:not(.more, .faq details) > summary::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-inline: 3px 11px;
+  border: solid var(--c-primary);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(-45deg);
+  transition: transform 0.15s;
+}
+.view details[open]:not(.more, .faq details) > summary::before {
+  transform: translateY(-3px) rotate(45deg);
+}
+.view summary:hover {
+  color: var(--c-primary);
+}
+
+/* ---------- Tables ---------- */
+.view .itbl thead th {
+  background: var(--c-surface-2);
+  color: var(--c-text);
+}
+.view .itbl thead th:first-child {
+  border-start-start-radius: 10px;
+}
+.view .itbl thead th:last-child {
+  border-start-end-radius: 10px;
+}
+
+.view #saRoot .itbl thead th:last-child {
+  background: var(--c-surface-2);
+}
+
+/* ---------- Filter chips: chosen ones are filled on every page ---------- */
+.view .nx-chip {
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid var(--c-border-strong);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--c-ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+.view .nx-chip:hover {
+  border-color: var(--c-primary);
+}
+.view .nx-chip[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--grad-primary);
+  color: #fff;
+}
+
+/* ---------- Tooltips ---------- */
+.tip {
+  position: fixed;
+  z-index: 1001;
+  max-width: min(300px, calc(100vw - 16px));
+  padding: 8px 12px;
+  border: 1px solid var(--c-primary-line);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 10px 26px rgba(44, 39, 120, 0.16);
+  color: var(--c-text);
+  font-family: var(--font, inherit);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  pointer-events: none;
+}
+.tip[hidden] {
+  display: none;
+}
+
+/* ---------- Scrollbars ---------- */
+* {
+  scrollbar-color: #bdb5ee transparent;
+}
+.dd__list,
+.tblwrap,
+.search-list,
+.sd-list,
+textarea {
+  scrollbar-width: thin;
+}
+
+@media (max-width: 700px) {
+  select,
+  textarea,
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]) {
+    font-size: 16px;
+  }
+} /* stops phones zooming in on a field */
+@media (forced-colors: active) {
+  .dd__opt.is-active {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    appearance: auto;
+    -webkit-appearance: auto;
+  }
+}
+@media print {
+  .dd,
+  .tip {
+    display: none;
+  }
+}
